@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cold Chain Logistics Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (vanilla JS version only) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #020617;
+            overflow: hidden;
+            color: white;
+            margin: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        /* ---- Animation Keyframes ---- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .anim-scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+        }
+
+        .anim-fade-up-1 {
+            animation: fadeInUp 0.5s ease-out 0.25s both;
+        }
+
+        .anim-fade-up-2 {
+            animation: fadeInUp 0.5s ease-out 0.35s both;
+        }
+
+        .anim-fade-up-3 {
+            animation: fadeInUp 0.5s ease-out 0.45s both;
+        }
+
+        .anim-fade-up-4 {
+            animation: fadeInUp 0.5s ease-out 0.55s both;
+        }
+
+        .slide-enter-right {
+            animation: slideInRight 0.45s ease-out both;
+        }
+
+        .slide-enter-left {
+            animation: slideInLeft 0.45s ease-out both;
+        }
+
+        /* Progress bar transition */
+        #progress-bar {
+            transition: width 0.5s ease-out;
+        }
+
+        /* Background gradient transition */
+        #main-container {
+            transition: background 0.8s ease;
+        }
+
+        /* Navigation dot transition */
+        .nav-dot {
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* Button hover */
+        .nav-btn:not(:disabled):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn:not(:disabled):active {
+            transform: scale(0.9);
+        }
+
+        .nav-btn {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <div id="main-container" class="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
+
+        <!-- Background Decorative Circles -->
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-3xl"></div>
+
+        <!-- Progress Bar -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-white/10 z-50">
+            <div id="progress-bar" class="h-full bg-blue-400" style="width: 0%"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="absolute top-8 left-8 right-8 flex justify-between items-center z-40">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight hidden md:block">SMART LOGISTICS</span>
+            </div>
+            <div id="section-badge"
+                class="px-4 py-1 rounded-full glass-card text-xs font-semibold uppercase tracking-widest text-blue-300">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="relative w-full max-w-6xl px-6 flex flex-col items-center">
+            <div id="slide-content" class="w-full flex flex-col items-center text-center">
+                <!-- Icon -->
+                <div class="mb-4 p-4 rounded-3xl glass-card relative anim-scale-in" id="icon-box">
+                    <i id="slide-icon" class="w-14 h-14 text-blue-300"></i>
+                    <div class="absolute -inset-1 bg-blue-500/20 blur rounded-3xl -z-10"></div>
+                </div>
+                <!-- Subtitle -->
+                <h2 id="slide-subtitle"
+                    class="text-xs md:text-base uppercase tracking-[0.3em] text-blue-300 font-semibold mb-3 anim-fade-up-1">
+                </h2>
+                <!-- Title -->
+                <h1 id="slide-title"
+                    class="text-3xl md:text-5xl font-bold mb-4 leading-tight tracking-tight anim-fade-up-2"></h1>
+                <!-- Content -->
+                <p id="slide-text" class="text-sm md:text-lg text-slate-300 max-w-3xl leading-relaxed anim-fade-up-3">
+                </p>
+                <!-- Bullet Details -->
+                <div id="slide-details" class="mt-6 flex flex-wrap justify-center gap-3 max-w-4xl anim-fade-up-4"></div>
+            </div>
+        </main>
+
+        <!-- Navigation Buttons -->
+        <div class="absolute bottom-12 flex items-center gap-8 z-40">
+            <button id="btn-prev" class="nav-btn p-4 rounded-full glass-card" onclick="prev()">
+                <i data-lucide="chevron-left" class="w-8 h-8"></i>
+            </button>
+
+            <div id="nav-dots" class="flex gap-2"></div>
+
+            <button id="btn-next" class="nav-btn p-4 rounded-full glass-card" onclick="next()">
+                <i data-lucide="chevron-right" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="absolute bottom-4 left-8 text-[10px] text-white/30 tracking-widest uppercase">
+            Presenting by Jiraphat & Saengthong • M.3/6 Logistics Project
+        </footer>
+    </div>
+
+    <script>
+        // ===== Slide Data =====
+        const sections = [
+            { id: 1, category: "Welcome", title: "Smart Cold Chain Logistics", subtitle: "นวัตกรรมการขนส่งควบคุมอุณหภูมิอัจฉริยะ", content: "ระบบโลจิสติกส์แบบครบวงจร ตั้งแต่คลังสินค้าจนถึงมือผู้รับ ด้วยเทคโนโลยี IoT ควบคุมอุณหภูมิ -25°C ถึง +25°C ตลอดเส้นทาง รับประกันความสดใหม่ 100%", icon: "truck", color: "from-blue-600 to-indigo-900", details: ["🌡️ ควบคุมอุณหภูมิ -25°C ถึง +25°C", "📦 รองรับสินค้า 50,000+ ชิ้น/วัน", "🛰️ ติดตาม GPS แบบ Real-time", "⚡ ส่งด่วนภายใน 4 ชม."] },
+            { id: 2, category: "Vision", title: "วิสัยทัศน์แห่งอนาคต", subtitle: "Beyond Fast Delivery", content: "เราไม่ได้ส่งแค่พัสดุ แต่เราส่งมอบ 'ความเชื่อมั่น' ผ่านระบบควบคุมอุณหภูมิที่แม่นยำที่สุดในอุตสาหกรรม ด้วยมาตรฐาน GDP (Good Distribution Practice) ระดับสากล", icon: "shield-check", color: "from-indigo-900 to-purple-900", details: ["🏆 มาตรฐาน GDP ระดับสากล", "📊 ลดความสูญเสียสินค้าได้ 95%", "🌿 ลดคาร์บอนฟุตพรินต์ 40%", "🤝 พันธมิตรกว่า 200+ บริษัท"] },
+            { id: 3, category: "Production", title: "1. การจัดการการผลิต", subtitle: "Service Design & Operations", content: "ในธุรกิจขนส่งควบคุมอุณหภูมิ 'การผลิต' คือการออกแบบกระบวนการบริการที่ไร้รอยต่อ ตั้งแต่รับออเดอร์ วางแผนเส้นทาง จัดสรรรถ ไปจนถึงส่งมอบสินค้า โดยใช้ระบบ ERP บริหารจัดการทั้งหมด", icon: "settings", color: "from-slate-900 to-blue-900", details: ["🔄 ระบบ ERP แบบครบวงจร", "👷 ฝึกอบรมพนักงาน 120+ ชม./ปี", "📋 SOP มาตรฐาน 50+ กระบวนการ", "⏱️ ลดเวลาดำเนินการ 35%"] },
+            { id: 4, category: "Production", title: "Route Optimization", subtitle: "การหาเส้นทางที่เหมาะสมที่สุด", content: "ใช้ AI และ Machine Learning วิเคราะห์ข้อมูลการจราจร สภาพอากาศ และความเร่งด่วนของสินค้า เพื่อคำนวณเส้นทางที่เร็วที่สุดและประหยัดพลังงานมากที่สุด ลดระยะทางเฉลี่ย 30% ต่อเที่ยว", icon: "zap", color: "from-blue-800 to-cyan-900", details: ["🤖 AI วิเคราะห์เส้นทาง 10,000+ รูปแบบ", "⛽ ประหยัดเชื้อเพลิง 30%", "🗺️ หลีกเลี่ยงจุดรถติดอัตโนมัติ", "📈 เพิ่มประสิทธิภาพจัดส่ง 45%"] },
+            { id: 5, category: "Production", title: "Fleet Scheduling", subtitle: "ระบบจัดตารางเวลารถอัจฉริยะ", content: "จัดสรรรถบรรทุกห้องเย็นให้เหมาะสมกับประเภทสินค้าและปริมาณ โดยระบบ AI คำนวณตารางวิ่งรถอัตโนมัติ คำนึงถึงเวลาพักคนขับ จุดเติมเชื้อเพลิง และเงื่อนไขอุณหภูมิ", icon: "clock", color: "from-cyan-900 to-teal-900", details: ["🚛 รถบรรทุกห้องเย็น 150+ คัน", "📅 จัดตารางอัตโนมัติ 24/7", "👨‍✈️ คนขับผ่านการรับรอง 100%", "🔋 คำนวณจุดเติมเชื้อเพลิงอัจฉริยะ"] },
+            { id: 6, category: "Production", title: "Quality Control", subtitle: "การควบคุมคุณภาพบริการ", content: "ตรวจสอบทุกขั้นตอนด้วยระบบ QC 5 ระดับ ตั้งแต่ความสะอาดตู้บรรทุก อุณหภูมิก่อนบรรทุก สภาพบรรจุภัณฑ์ พฤติกรรมคนขับ จนถึงสภาพสินค้าเมื่อถึงปลายทาง", icon: "check-circle-2", color: "from-teal-900 to-emerald-900", details: ["✅ QC 5 ระดับทุกเที่ยวขนส่ง", "🧼 ล้างฆ่าเชื้อตู้ทุกรอบ", "📸 ถ่ายภาพสินค้าก่อน-หลังส่ง", "⭐ คะแนนคุณภาพเฉลี่ย 4.8/5"] },
+            { id: 7, category: "Production", title: "Maintenance Excellence", subtitle: "การซ่อมบำรุงเชิงรุก (Predictive)", content: "ใช้ระบบเซนเซอร์ IoT ติดตามสภาพเครื่องยนต์ ระบบทำความเย็น ยางรถ และเบรก แบบ Real-time แจ้งเตือนล่วงหน้า 7 วันก่อนเกิดปัญหา ลดการเสียระหว่างทาง 90%", icon: "wrench", color: "from-emerald-900 to-green-900", details: ["🔧 IoT Sensor 20+ จุด/คัน", "⚠️ แจ้งเตือนล่วงหน้า 7 วัน", "📉 ลด Downtime 90%", "💰 ลดค่าซ่อม 50% ต่อปี"] },
+            { id: 8, category: "Marketing", title: "2. การตลาด & ลูกค้า", subtitle: "Premium Customer Experience", content: "สร้างความแตกต่างด้วยความโปร่งใสของข้อมูล ลูกค้าเห็นทุกขั้นตอน ตั้งแต่อุณหภูมิจริง ตำแหน่งรถ ไปจนถึงเวลาที่คาดว่าจะถึง ผ่านแอปพลิเคชันที่ใช้ง่าย กลยุทธ์ 4P's ที่ออกแบบมาเพื่อ Cold Chain โดยเฉพาะ", icon: "users", color: "from-purple-900 to-pink-900", details: ["📱 แอปติดตามใช้งานง่าย", "💎 แพ็กเกจ Standard/Premium/VIP", "📣 การตลาดดิจิทัลครบช่องทาง", "🎯 NPS Score > 85%"] },
+            { id: 9, category: "Marketing", title: "Omni-Channel Booking", subtitle: "จองง่ายทุกช่องทาง ทุกเวลา", content: "รองรับการจองผ่าน 5 ช่องทาง: เว็บไซต์ แอปมือถือ LINE Official ระบบ API สำหรับองค์กร และ Call Center 24 ชั่วโมง พร้อมระบบคำนวณราคาอัตโนมัติตามน้ำหนัก ระยะทาง และอุณหภูมิ", icon: "globe", color: "from-pink-900 to-rose-900", details: ["🌐 เว็บไซต์ + แอป iOS/Android", "💬 LINE Official Account", "🔗 API เชื่อมระบบองค์กร", "📞 Call Center 24/7"] },
+            { id: 10, category: "Marketing", title: "Customer Dashboard", subtitle: "แดชบอร์ดวิเคราะห์ข้อมูลส่วนตัว", content: "ลูกค้าสามารถเข้าดูรายงานสถิติการส่งย้อนหลัง กราฟวิเคราะห์ต้นทุน อุณหภูมิเฉลี่ยระหว่างการขนส่ง อัตราความสำเร็จ และดาวน์โหลดรายงาน PDF ได้ตลอดเวลา", icon: "bar-chart-3", color: "from-rose-900 to-orange-900", details: ["📊 รายงานสถิติแบบ Real-time", "💹 กราฟวิเคราะห์ต้นทุนรายเดือน", "🌡️ ประวัติอุณหภูมิทุกเที่ยว", "📄 ดาวน์โหลดรายงาน PDF"] },
+            { id: 11, category: "Marketing", title: "Real-time Tracking", subtitle: "ระบบติดตามแบบเรียลไทม์", content: "ติดตามตำแหน่ง GPS แม่นยำระดับ 1 เมตร พร้อมแสดงค่าอุณหภูมิ ความชื้น และสถานะประตูตู้สินค้า อัปเดตทุก 10 วินาที แจ้งเตือนอัตโนมัติเมื่ออุณหภูมิผิดปกติ", icon: "map-pin", color: "from-orange-900 to-amber-900", details: ["📍 GPS แม่นยำ ±1 เมตร", "🔔 แจ้งเตือนอุณหภูมิผิดปกติ", "💧 วัดค่าความชื้น Real-time", "🚪 ตรวจสอบสถานะเปิด-ปิดตู้"] },
+            { id: 12, category: "Marketing", title: "After-Sales Care", subtitle: "บริการหลังการขายระดับพรีเมียม", content: "ทีมสนับสนุน 24/7 พร้อมรับเรื่องและเคลมสินค้าภายใน 2 ชั่วโมง ระบบ Ticket Tracking ให้ลูกค้าติดตามสถานะการแก้ปัญหา พร้อมชดเชยเต็มจำนวนหากสินค้าเสียหาย", icon: "headphones", color: "from-amber-900 to-yellow-900", details: ["🕐 ตอบกลับภายใน 2 ชั่วโมง", "🎫 ระบบ Ticket Tracking", "💯 ชดเชยเต็มจำนวน", "😊 ความพึงพอใจ 98%"] },
+            { id: 13, category: "Procurement", title: "3. การจัดหาวัตถุดิบ", subtitle: "Strategic Resource Sourcing", content: "การจัดหาทรัพยากรอย่างมีกลยุทธ์เพื่อสนับสนุนการดำเนินงาน Cold Chain ทั้งระบบ ตั้งแต่ยานพาหนะ พลังงาน อุปกรณ์ทำความเย็น ไปจนถึงบรรจุภัณฑ์เฉพาะทาง ใช้หลัก TCO (Total Cost of Ownership)", icon: "shopping-bag", color: "from-blue-950 to-slate-900", details: ["📝 ประเมิน TCO ทุกการจัดซื้อ", "🤝 พันธมิตรซัพพลายเออร์ 80+ ราย", "🔍 ตรวจสอบคุณภาพ 3 ขั้นตอน", "💵 ลดต้นทุนจัดซื้อ 25%"] },
+            { id: 14, category: "Procurement", title: "Smart Fleet Sourcing", subtitle: "การจัดหายานพาหนะอัจฉริยะ", content: "เลือกใช้รถบรรทุกห้องเย็นจากแบรนด์ชั้นนำ ผสมผสานรถ EV สำหรับในเมือง และรถดีเซล Euro 5 สำหรับระยะไกล ตู้แช่ใช้สารทำความเย็น R452A ที่เป็นมิตรกับสิ่งแวดล้อม", icon: "truck", color: "from-slate-900 to-blue-800", details: ["🔌 รถ EV สำหรับขนส่งในเมือง", "🏭 เครื่องยนต์ Euro 5 ลดมลพิษ", "❄️ สารทำความเย็น R452A", "🚛 ตู้แช่ขนาด 1-20 ตัน"] },
+            { id: 15, category: "Procurement", title: "Energy & Fuel", subtitle: "การบริหารจัดการพลังงาน", content: "วางแผนจุดเติมเชื้อเพลิงและสถานีชาร์จ EV ในจุดยุทธศาสตร์ทั่วประเทศ ใช้ระบบ Fuel Card ควบคุมค่าใช้จ่าย พร้อมติดตั้ง Solar Panel ที่คลังสินค้าเพื่อลดต้นทุนไฟฟ้า", icon: "battery-charging", color: "from-blue-800 to-indigo-800", details: ["⚡ สถานีชาร์จ EV 30+ จุด", "⛽ Fuel Card ควบคุมค่าใช้จ่าย", "☀️ Solar Panel ที่คลังสินค้า", "📉 ลดต้นทุนพลังงาน 35%"] },
+            { id: 16, category: "Procurement", title: "Cooling Tech", subtitle: "เทคโนโลยีทำความเย็นขั้นสูง", content: "จัดหาอุปกรณ์ทำความเย็นหลากหลายรูปแบบ ทั้งน้ำแข็งแห้ง (-78.5°C) เจลเย็นพิเศษ (คงอุณหภูมิ 48 ชม.) และระบบ Eutectic Plate สำหรับการขนส่งระยะสั้น", icon: "snowflake", color: "from-indigo-800 to-cyan-800", details: ["🧊 น้ำแข็งแห้ง -78.5°C", "💎 เจลเย็นคงอุณหภูมิ 48 ชม.", "🔬 Eutectic Plate Technology", "📏 ฉนวนกันความร้อน PU Foam"] },
+            { id: 17, category: "Procurement", title: "Vendor Management", subtitle: "การจัดการคู่ค้าเชิงกลยุทธ์", content: "คัดเลือกและประเมินซัพพลายเออร์ด้วยระบบ Scorecard ครอบคลุม 4 มิติ: คุณภาพ ราคา การส่งมอบ และบริการ ใช้ระบบ JIT (Just-In-Time) ลดต้นทุนจัดเก็บ", icon: "handshake", color: "from-cyan-800 to-blue-900", details: ["📊 Vendor Scorecard 4 มิติ", "⏰ JIT ส่งมอบตรงเวลา 98%", "📑 สัญญารายปี ราคาคงที่", "🔄 ทบทวนผลงานทุก Quarter"] },
+            { id: 18, category: "Inventory", title: "4. การจัดการสินค้าคงคลัง", subtitle: "Cold Storage Hub Management", content: "คลังสินค้าควบคุมอุณหภูมิ 5 โซน ตั้งแต่แช่แข็ง (-25°C) จนถึงห้องอุณหภูมิปกติ (+25°C) พร้อมระบบ WMS (Warehouse Management System) บริหารจัดการอัตโนมัติ พื้นที่รวม 10,000+ ตร.ม.", icon: "box", color: "from-blue-900 to-violet-900", details: ["🏢 พื้นที่ 10,000+ ตร.ม.", "❄️ 5 โซนอุณหภูมิ (-25 ถึง +25°C)", "💻 ระบบ WMS อัตโนมัติ", "📦 จุสินค้า 100,000+ หน่วย"] },
+            { id: 19, category: "Inventory", title: "Smart Sorting", subtitle: "ระบบคัดแยกสินค้าอัจฉริยะ", content: "ใช้สายพานลำเลียงอัตโนมัติร่วมกับระบบ Barcode/QR Scanner คัดแยกสินค้าตามอุณหภูมิ น้ำหนัก พื้นที่จัดส่ง และลำดับความเร่งด่วน ประมวลผล 5,000 ชิ้น/ชั่วโมง", icon: "cpu", color: "from-violet-900 to-purple-900", details: ["🏭 สายพานอัตโนมัติ 3 สาย", "📱 Barcode/QR Scanner", "⚡ ประมวลผล 5,000 ชิ้น/ชม.", "🎯 ความแม่นยำ 99.9%"] },
+            { id: 20, category: "Inventory", title: "FIFO Strategy", subtitle: "บริหารสต็อกแบบเข้าก่อน-ออกก่อน", content: "ใช้หลัก FIFO (First-In First-Out) ร่วมกับระบบ FEFO (First-Expired First-Out) เพื่อลดการสูญเสียสินค้าจากการหมดอายุ ติดตามอายุสินค้าด้วย Batch Tracking ลดของเสียได้ 95%", icon: "list-checks", color: "from-purple-900 to-fuchsia-900", details: ["📋 FIFO + FEFO ร่วมกัน", "🔢 Batch Tracking ทุกล็อต", "📉 ลดของเสีย 95%", "⏳ แจ้งเตือนใกล้หมดอายุ 7 วัน"] },
+            { id: 21, category: "Inventory", title: "Safety & Security", subtitle: "ระบบความปลอดภัยระดับสูงสุด", content: "ระบบป้องกันภัยครบวงจร ทั้งกล้อง CCTV AI ตรวจจับความเคลื่อนไหว ระบบดับเพลิงอัตโนมัติ Access Control ด้วยลายนิ้วมือ และการตรวจสอบอุณหภูมิ Backup กรณีไฟดับ", icon: "lock", color: "from-fuchsia-900 to-pink-900", details: ["📹 CCTV AI 50+ จุด 24 ชม.", "🧯 ดับเพลิงอัตโนมัติ FM-200", "🔐 Access Control ลายนิ้วมือ", "🔋 ระบบไฟสำรอง UPS + Generator"] },
+            { id: 22, category: "Distribution", title: "5. การกระจายสินค้า", subtitle: "Last-Mile Cold Chain Delivery", content: "ส่งมอบสินค้าถึงมือผู้รับอย่างสมบูรณ์แบบ ด้วยรถขนส่งห้องเย็นขนาดเล็กสำหรับ Last-Mile เก็บ Proof of Delivery ด้วยรูปถ่าย ลายเซ็นดิจิทัล และบันทึกอุณหภูมิขณะส่งมอบ", icon: "package", color: "from-blue-900 to-indigo-950", details: ["🚐 รถ Last-Mile ห้องเย็น 80+ คัน", "✍️ ลายเซ็นดิจิทัล + ถ่ายรูป", "🌡️ บันทึกอุณหภูมิตอนส่งมอบ", "⏱️ ส่งตรงเวลา 97%"] },
+            { id: 23, category: "Distribution", title: "Cross-Docking", subtitle: "การถ่ายลำสินค้าแบบไม่พักคลัง", content: "ลดเวลาจัดเก็บด้วยระบบ Cross-Docking ณ ศูนย์กระจายสินค้า 8 แห่งทั่วประเทศ สินค้าจากรถหลักถ่ายลงรถกระจายภายใน 30 นาที รักษาอุณหภูมิต่อเนื่องด้วย Dock Shelter", icon: "repeat", color: "from-indigo-950 to-slate-900", details: ["🏭 ศูนย์กระจาย 8 แห่งทั่วประเทศ", "⏱️ ถ่ายลำภายใน 30 นาที", "🚪 Dock Shelter รักษาอุณหภูมิ", "📈 เพิ่มรอบจัดส่ง 60%"] },
+            { id: 24, category: "Distribution", title: "Eco-Friendly Packing", subtitle: "บรรจุภัณฑ์รักษ์โลกประสิทธิภาพสูง", content: "ใช้วัสดุบรรจุภัณฑ์ที่ย่อยสลายได้ 100% เช่น กล่อง EPS รีไซเคิล ฉนวน Wool Liner จากธรรมชาติ และ Ice Pack แบบใช้ซ้ำ ลดขยะพลาสติก 80% พร้อมรักษาอุณหภูมิได้ยาวนาน 72 ชั่วโมง", icon: "leaf", color: "from-slate-900 to-green-900", details: ["♻️ วัสดุย่อยสลายได้ 100%", "🧊 Ice Pack ใช้ซ้ำ 200+ ครั้ง", "🌿 ลดขยะพลาสติก 80%", "⏰ คงอุณหภูมิได้ 72 ชม."] },
+            { id: 25, category: "Team", title: "สมาชิกผู้จัดทำ", subtitle: "The Visionaries", content: "โปรเจกต์นี้จัดทำขึ้นเพื่อนำเสนอแนวคิดการจัดการโลจิสติกส์ควบคุมอุณหภูมิแบบครบวงจร ประยุกต์ใช้ความรู้ด้านการจัดการธุรกิจ เทคโนโลยี และนวัตกรรม", icon: "award", color: "from-yellow-600 to-orange-600", details: ["👤 นายจิรภัทร พรมสา เลขที่ 2", "👤 นายแสงทอง อุ่นเจริญ เลขที่ 21 (19)", "🏫 ชั้นมัธยมศึกษาปีที่ 3/6", "📚 วิชาการจัดการโลจิสติกส์"] }
+        ];
+
+        // ===== State =====
+        let currentIndex = 0;
+        let direction = 1; // 1 = forward, -1 = backward
+
+        // ===== DOM References =====
+        const mainContainer = document.getElementById('main-container');
+        const progressBar = document.getElementById('progress-bar');
+        const sectionBadge = document.getElementById('section-badge');
+        const slideContent = document.getElementById('slide-content');
+        const slideIcon = document.getElementById('slide-icon');
+        const iconBox = document.getElementById('icon-box');
+        const slideSubtitle = document.getElementById('slide-subtitle');
+        const slideTitle = document.getElementById('slide-title');
+        const slideText = document.getElementById('slide-text');
+        const navDots = document.getElementById('nav-dots');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        // ===== Build Navigation Dots =====
+        function buildDots() {
+            navDots.innerHTML = '';
+            sections.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `nav-dot h-1.5 rounded-full ${i === currentIndex ? 'w-8 bg-blue-400' : 'w-2 bg-white/20'}`;
+                navDots.appendChild(dot);
+            });
+        }
+
+        // ===== Render Current Slide =====
+        function renderSlide() {
+            const current = sections[currentIndex];
+
+            // Update background gradient
+            mainContainer.className = `relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br ${current.color}`;
+
+            // Update progress bar
+            progressBar.style.width = `${((currentIndex + 1) / sections.length) * 100}%`;
+
+            // Update section badge
+            sectionBadge.textContent = `Section ${currentIndex + 1} of ${sections.length} : ${current.category}`;
+
+            // Determine animation direction class
+            const animClass = direction > 0 ? 'slide-enter-right' : 'slide-enter-left';
+
+            // Reset animations by forcing reflow
+            slideContent.classList.remove('slide-enter-right', 'slide-enter-left');
+            iconBox.classList.remove('anim-scale-in');
+            slideSubtitle.classList.remove('anim-fade-up-1');
+            slideTitle.classList.remove('anim-fade-up-2');
+            slideText.classList.remove('anim-fade-up-3');
+            const slideDetails = document.getElementById('slide-details');
+            slideDetails.classList.remove('anim-fade-up-4');
+
+            // Force reflow to restart animations
+            void slideContent.offsetWidth;
+
+            slideContent.classList.add(animClass);
+            iconBox.classList.add('anim-scale-in');
+            slideSubtitle.classList.add('anim-fade-up-1');
+            slideTitle.classList.add('anim-fade-up-2');
+            slideText.classList.add('anim-fade-up-3');
+            slideDetails.classList.add('anim-fade-up-4');
+
+            // Update icon - use Lucide's createIcons approach
+            slideIcon.setAttribute('data-lucide', current.icon);
+            slideIcon.innerHTML = '';
+            slideIcon.className = 'w-14 h-14 text-blue-300';
+            lucide.createIcons({ nodes: [slideIcon] });
+
+            // Update text
+            slideSubtitle.textContent = current.subtitle;
+            slideTitle.textContent = current.title;
+            slideText.textContent = current.content;
+
+            // Render detail badges
+            slideDetails.innerHTML = '';
+            if (current.details) {
+                current.details.forEach(detail => {
+                    const badge = document.createElement('div');
+                    badge.className = 'px-4 py-2 rounded-xl glass-card text-xs md:text-sm text-slate-200 font-medium';
+                    badge.textContent = detail;
+                    slideDetails.appendChild(badge);
+                });
+            }
+
+            // Update navigation buttons
+            btnPrev.disabled = currentIndex === 0;
+            btnPrev.className = `nav-btn p-4 rounded-full transition-all ${currentIndex === 0 ? 'opacity-20 cursor-not-allowed' : 'glass-card hover:bg-white/10 active:scale-90'}`;
+
+            btnNext.disabled = currentIndex === sections.length - 1;
+            btnNext.className = `nav-btn p-4 rounded-full transition-all ${currentIndex === sections.length - 1 ? 'opacity-20 cursor-not-allowed' : 'glass-card hover:bg-white/10 active:scale-90'}`;
+
+            // Update dots
+            buildDots();
+        }
+
+        // ===== Navigation =====
+        function next() {
+            if (currentIndex < sections.length - 1) {
+                direction = 1;
+                currentIndex++;
+                renderSlide();
+            }
+        }
+
+        function prev() {
+            if (currentIndex > 0) {
+                direction = -1;
+                currentIndex--;
+                renderSlide();
+            }
+        }
+
+        // ===== Keyboard Navigation =====
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') next();
+            if (e.key === 'ArrowLeft') prev();
+        });
+
+        // ===== Initialize =====
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderSlide();
+        });
+    </script>
+
+</body>
+
+</html>
